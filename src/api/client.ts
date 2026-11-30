@@ -12,9 +12,16 @@ const TOKEN_STORAGE_KEY = 'wms_auth_token';
 
 const RAW_BASE_URL =
   import.meta.env.VITE_API_BASE_URL ||
+  import.meta.env.REACT_APP_API_BASE_URL ||
   (typeof __APP_API_BASE_URL__ !== 'undefined' ? __APP_API_BASE_URL__ : 'http://127.0.0.1:8000');
 
 export const API_BASE_URL = RAW_BASE_URL.replace(/\/+$/, '');
+
+if (import.meta.env.PROD && API_BASE_URL.includes('127.0.0.1')) {
+  console.warn(
+    '[WMS] API_BASE_URL is pointing to 127.0.0.1 in a production build. Set VITE_API_BASE_URL in your deployment environment and rebuild.'
+  );
+}
 
 export function getStoredToken(): string | null {
   return localStorage.getItem(TOKEN_STORAGE_KEY);
